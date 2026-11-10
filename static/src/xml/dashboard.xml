@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="manufacturing_job_work.Dashboard">
+        <div class="o_mrp_jw_dashboard">
+            <div class="dashboard-header d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="dashboard-title">Manufacturing &amp; Job Work Dashboard</h1>
+                    <p class="text-muted mb-0">Overview of production floor and subcontractor operations</p>
+                </div>
+                <button class="btn btn-primary" t-on-click="loadData">
+                    <i class="fa fa-refresh me-1"/> Refresh
+                </button>
+            </div>
+
+            <!-- MANUFACTURING SECTION -->
+            <div class="dashboard-section-title">
+                <i class="fa fa-cogs me-2 text-primary"/>Manufacturing Orders (MRP)
+            </div>
+            <div class="row g-3 mb-4">
+                <div class="col-md-2 col-sm-6">
+                    <div class="stat-card card-primary" t-on-click="() => this.openAction('mrp.production', [])">
+                        <div class="stat-label">Total MOs</div>
+                        <div class="stat-value" t-esc="state.data.total_mo"/>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <div class="stat-card card-secondary" t-on-click="() => this.openAction('mrp.production', [['state', '=', 'draft']])">
+                        <div class="stat-label">Draft MOs</div>
+                        <div class="stat-value" t-esc="state.data.draft_mo"/>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card card-warning" t-on-click="() => this.openAction('mrp.production', [['state', 'in', ['confirmed', 'progress', 'to_close']]])">
+                        <div class="stat-label">In Progress MOs</div>
+                        <div class="stat-value text-warning" t-esc="state.data.progress_mo"/>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card card-success" t-on-click="() => this.openAction('mrp.production', [['state', '=', 'done']])">
+                        <div class="stat-label">Completed MOs</div>
+                        <div class="stat-value text-success" t-esc="state.data.done_mo"/>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <div class="stat-card card-danger" t-on-click="() => this.openAction('mrp.production', [['state', '=', 'cancel']])">
+                        <div class="stat-label">Cancelled MOs</div>
+                        <div class="stat-value text-danger" t-esc="state.data.cancel_mo"/>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JOB WORK SECTION -->
+            <div class="dashboard-section-title">
+                <i class="fa fa-truck me-2 text-info"/>Job Work Management
+            </div>
+            <div class="row g-3 mb-4">
+                <div class="col-md-2 col-sm-6">
+                    <div class="stat-card card-info" t-on-click="() => this.openAction('job.work.order', [])">
+                        <div class="stat-label">Total JW Orders</div>
+                        <div class="stat-value" t-esc="state.data.total_jw"/>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card card-warning" t-on-click="() => this.openAction('job.work.order', [['state', 'in', ['sent', 'material_sent', 'in_process', 'material_received']]])">
+                        <div class="stat-label">JW In Progress</div>
+                        <div class="stat-value text-warning" t-esc="state.data.progress_jw"/>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <div class="stat-card card-primary" t-on-click="() => this.openAction('job.work.outward', [['state', '=', 'done']])">
+                        <div class="stat-label">Material Sent</div>
+                        <div class="stat-value" t-esc="state.data.material_sent_count"/>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card card-success" t-on-click="() => this.openAction('job.work.inward', [['state', '=', 'done']])">
+                        <div class="stat-label">Material Received</div>
+                        <div class="stat-value text-success" t-esc="state.data.material_received_count"/>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <div class="stat-card card-danger" t-on-click="() => this.openAction('job.work.scrap', [['state', '=', 'done']])">
+                        <div class="stat-label">Scrap Qty</div>
+                        <div class="stat-value text-danger" t-esc="state.data.total_scrap_qty"/>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RECENT ORDERS SECTION -->
+            <div class="row g-3">
+                <div class="col-lg-6">
+                    <div class="table-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0 fw-bold"><i class="fa fa-wrench me-2 text-primary"/>Recent Manufacturing Orders</h5>
+                            <button class="btn btn-sm btn-outline-primary" t-on-click="() => this.openAction('mrp.production', [])">View All</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Order #</th>
+                                        <th>Product</th>
+                                        <th class="text-end">Qty</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="state.data.recent_mo" t-as="mo" t-key="mo.id"
+                                        t-on-click="() => this.openRecord('mrp.production', mo.id)" style="cursor: pointer;">
+                                        <td><strong><t t-esc="mo.name"/></strong></td>
+                                        <td><t t-esc="mo.product_id[1]"/></td>
+                                        <td class="text-end"><t t-esc="mo.product_qty"/> <t t-esc="mo.product_uom_id[1]"/></td>
+                                        <td><span class="badge bg-secondary" t-esc="mo.state"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="table-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0 fw-bold"><i class="fa fa-truck me-2 text-info"/>Recent Job Work Orders</h5>
+                            <button class="btn btn-sm btn-outline-primary" t-on-click="() => this.openAction('job.work.order', [])">View All</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>JW Order #</th>
+                                        <th>Subcontractor</th>
+                                        <th>Product</th>
+                                        <th class="text-end">Qty</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="state.data.recent_jw" t-as="jw" t-key="jw.id"
+                                        t-on-click="() => this.openRecord('job.work.order', jw.id)" style="cursor: pointer;">
+                                        <td><strong><t t-esc="jw.name"/></strong></td>
+                                        <td><t t-esc="jw.partner_id[1]"/></td>
+                                        <td><t t-esc="jw.product_id[1]"/></td>
+                                        <td class="text-end"><t t-esc="jw.quantity"/> <t t-esc="jw.uom_id[1]"/></td>
+                                        <td><span class="badge bg-info text-dark" t-esc="jw.state"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

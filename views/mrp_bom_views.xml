@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend BOM Form View -->
+    <record id="mrp_bom_form_view_inherit_job_work" model="ir.ui.view">
+        <field name="name">mrp.bom.form.inherit.job.work</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='code']" position="before">
+                <field name="bom_number"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Extend BOM Tree/List View -->
+    <record id="mrp_bom_tree_view_inherit_job_work" model="ir.ui.view">
+        <field name="name">mrp.bom.list.inherit.job.work</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='code']" position="before">
+                <field name="bom_number" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

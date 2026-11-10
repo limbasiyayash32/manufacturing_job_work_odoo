@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Job Work Order Form View -->
+    <record id="view_job_work_order_form" model="ir.ui.view">
+        <field name="name">job.work.order.form</field>
+        <field name="model">job.work.order</field>
+        <field name="arch" type="xml">
+            <form string="Job Work Order">
+                <header>
+                    <button name="action_send" string="Mark as Sent" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_material_sent" string="Material Sent" type="object" class="btn-primary" invisible="state != 'sent'"/>
+                    <button name="action_in_process" string="In Process" type="object" class="btn-primary" invisible="state != 'material_sent'"/>
+                    <button name="action_material_received" string="Material Received" type="object" class="btn-primary" invisible="state != 'in_process'"/>
+                    <button name="action_complete" string="Complete" type="object" class="btn-success" invisible="state != 'material_received'"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state in ('completed', 'cancelled')"/>
+                    <button name="action_draft" string="Set to Draft" type="object" invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,sent,material_sent,in_process,material_received,completed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_mo" type="object" class="oe_stat_button" icon="fa-wrench" invisible="not production_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Linked MO</span>
+                            </div>
+                        </button>
+                        <button name="action_view_outward" type="object" class="oe_stat_button" icon="fa-arrow-circle-right">
+                            <field name="outward_count" widget="statinfo" string="Outward"/>
+                        </button>
+                        <button name="action_view_inward" type="object" class="oe_stat_button" icon="fa-arrow-circle-left">
+                            <field name="inward_count" widget="statinfo" string="Inward"/>
+                        </button>
+                        <button name="action_view_scrap" type="object" class="oe_stat_button" icon="fa-trash">
+                            <field name="scrap_count" widget="statinfo" string="Scrap"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="job_worker_info" string="Job Worker Information">
+                            <field name="partner_id" readonly="state in ('completed', 'cancelled')"/>
+                            <field name="product_id" readonly="state in ('completed', 'cancelled')"/>
+                            <label for="quantity"/>
+                            <div class="o_row">
+                                <field name="quantity" class="oe_inline" readonly="state in ('completed', 'cancelled')"/>
+                                <field name="uom_id" class="oe_inline" readonly="state in ('completed', 'cancelled')"/>
+                            </div>
+                            <field name="production_id" readonly="state in ('completed', 'cancelled')"/>
+                            <field name="source_document" readonly="state in ('completed', 'cancelled')"/>
+                        </group>
+                        <group name="dates_and_tracking" string="Dates &amp; Tracking">
+                            <field name="job_work_date" readonly="state in ('completed', 'cancelled')"/>
+                            <field name="expected_return_date" readonly="state in ('completed', 'cancelled')"/>
+                            <field name="actual_return_date" readonly="state == 'completed'"/>
+                            <field name="user_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="total_qty_sent"/>
+                            <field name="total_qty_received"/>
+                            <field name="scrap_quantity"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="outward_tab" string="Material Outward">
+                            <field name="outward_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="delivery_date"/>
+                                    <field name="location_id"/>
+                                    <field name="location_dest_id"/>
+                                    <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'done'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="inward_tab" string="Material Inward">
+                            <field name="inward_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="date"/>
+                                    <field name="location_id"/>
+                                    <field name="location_dest_id"/>
+                                    <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'done'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="scrap_tab" string="Scrap Records">
+                            <field name="scrap_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="product_id"/>
+                                    <field name="scrap_quantity"/>
+                                    <field name="uom_id"/>
+                                    <field name="scrap_reason"/>
+                                    <field name="date"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'done'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="notes_tab" string="Notes">
+                            <field name="notes" placeholder="Add specific requirements or instructions for the job worker..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Job Work Order List View -->
+    <record id="view_job_work_order_list" model="ir.ui.view">
+        <field name="name">job.work.order.list</field>
+        <field name="model">job.work.order</field>
+        <field name="arch" type="xml">
+            <list string="Job Work Orders" decoration-muted="state == 'draft'" decoration-info="state in ('sent', 'material_received')" decoration-primary="state == 'material_sent'" decoration-warning="state == 'in_process'" decoration-success="state == 'completed'" decoration-danger="state == 'cancelled'">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="quantity"/>
+                <field name="uom_id"/>
+                <field name="job_work_date"/>
+                <field name="expected_return_date"/>
+                <field name="total_qty_sent" optional="show"/>
+                <field name="total_qty_received" optional="show"/>
+                <field name="production_id" optional="hide"/>
+                <field name="user_id" optional="hide"/>
+                <field name="state" widget="badge" decoration-muted="state == 'draft'" decoration-info="state in ('sent', 'material_received')" decoration-primary="state == 'material_sent'" decoration-warning="state == 'in_process'" decoration-success="state == 'completed'" decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Job Work Order Kanban View -->
+    <record id="view_job_work_order_kanban" model="ir.ui.view">
+        <field name="name">job.work.order.kanban</field>
+        <field name="model">job.work.order</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" quick_create="false">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="quantity"/>
+                <field name="uom_id"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click p-2">
+                            <div class="o_kanban_record_top mb-1">
+                                <strong class="o_kanban_record_title"><field name="name"/></strong>
+                            </div>
+                            <div class="text-muted mb-1">
+                                <i class="fa fa-user me-1"/> <field name="partner_id"/>
+                            </div>
+                            <div class="mb-1">
+                                <i class="fa fa-cube me-1"/> <field name="product_id"/>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span><field name="quantity"/> <field name="uom_id"/></span>
+                                <field name="state" widget="badge"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Job Work Order Search View -->
+    <record id="view_job_work_order_search" model="ir.ui.view">
+        <field name="name">job.work.order.search</field>
+        <field name="model">job.work.order</field>
+        <field name="arch" type="xml">
+            <search string="Search Job Work Orders">
+                <field name="name" string="Order #"/>
+                <field name="partner_id" string="Job Worker"/>
+                <field name="product_id" string="Product"/>
+                <field name="production_id" string="Manufacturing Order"/>
+                <field name="source_document" string="Source Document"/>
+                <separator/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Sent" name="sent" domain="[('state', '=', 'sent')]"/>
+                <filter string="Material Sent" name="material_sent" domain="[('state', '=', 'material_sent')]"/>
+                <filter string="In Process" name="in_process" domain="[('state', '=', 'in_process')]"/>
+                <filter string="Material Received" name="material_received" domain="[('state', '=', 'material_received')]"/>
+                <filter string="Completed" name="completed" domain="[('state', '=', 'completed')]"/>
+                <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Subcontractor" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Product" name="group_product" context="{'group_by': 'product_id'}"/>
+                    <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Date" name="group_date" context="{'group_by': 'job_work_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Job Work Order Pivot View -->
+    <record id="view_job_work_order_pivot" model="ir.ui.view">
+        <field name="name">job.work.order.pivot</field>
+        <field name="model">job.work.order</field>
+        <field name="arch" type="xml">
+            <pivot string="Job Work Order Analysis">
+                <field name="partner_id" type="row"/>
+                <field name="product_id" type="row"/>
+                <field name="quantity" type="measure"/>
+                <field name="total_qty_sent" type="measure"/>
+                <field name="total_qty_received" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Job Work Order Graph View -->
+    <record id="view_job_work_order_graph" model="ir.ui.view">
+        <field name="name">job.work.order.graph</field>
+        <field name="model">job.work.order</field>
+        <field name="arch" type="xml">
+            <graph string="Job Work Quantity Analysis" type="bar">
+                <field name="product_id"/>
+                <field name="quantity" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Window Action -->
+    <record id="action_job_work_order" model="ir.actions.act_window">
+        <field name="name">Job Work Orders</field>
+        <field name="res_model">job.work.order</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="search_view_id" ref="view_job_work_order_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new Job Work Order!
+            </p>
+            <p>
+                Manage outsourced manufacturing operations, send raw materials to job workers, and receive finished items.
+            </p>
+        </field>
+    </record>
+</odoo>

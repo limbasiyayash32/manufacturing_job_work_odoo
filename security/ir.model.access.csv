@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_job_work_order_user,job.work.order.user,model_job_work_order,group_job_work_user,1,1,1,0
+access_job_work_order_manager,job.work.order.manager,model_job_work_order,group_job_work_manager,1,1,1,1
+access_job_work_outward_user,job.work.outward.user,model_job_work_outward,group_job_work_user,1,1,1,0
+access_job_work_outward_manager,job.work.outward.manager,model_job_work_outward,group_job_work_manager,1,1,1,1
+access_job_work_outward_line_user,job.work.outward.line.user,model_job_work_outward_line,group_job_work_user,1,1,1,0
+access_job_work_outward_line_manager,job.work.outward.line.manager,model_job_work_outward_line,group_job_work_manager,1,1,1,1
+access_job_work_inward_user,job.work.inward.user,model_job_work_inward,group_job_work_user,1,1,1,0
+access_job_work_inward_manager,job.work.inward.manager,model_job_work_inward,group_job_work_manager,1,1,1,1
+access_job_work_inward_line_user,job.work.inward.line.user,model_job_work_inward_line,group_job_work_user,1,1,1,0
+access_job_work_inward_line_manager,job.work.inward.line.manager,model_job_work_inward_line,group_job_work_manager,1,1,1,1
+access_job_work_scrap_user,job.work.scrap.user,model_job_work_scrap,group_job_work_user,1,1,1,0
+access_job_work_scrap_manager,job.work.scrap.manager,model_job_work_scrap,group_job_work_manager,1,1,1,1

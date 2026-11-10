@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Sequence for Job Work Order: JW00001 -->
+    <record id="seq_job_work_order" model="ir.sequence">
+        <field name="name">Job Work Order</field>
+        <field name="code">job.work.order.sequence</field>
+        <field name="prefix">JW</field>
+        <field name="padding">5</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Sequence for Job Work Outward: JWO00001 -->
+    <record id="seq_job_work_outward" model="ir.sequence">
+        <field name="name">Job Work Material Outward</field>
+        <field name="code">job.work.outward.sequence</field>
+        <field name="prefix">JWO</field>
+        <field name="padding">5</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Sequence for Job Work Inward: JWI00001 -->
+    <record id="seq_job_work_inward" model="ir.sequence">
+        <field name="name">Job Work Material Inward</field>
+        <field name="code">job.work.inward.sequence</field>
+        <field name="prefix">JWI</field>
+        <field name="padding">5</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Sequence for BOM: BOM00001 -->
+    <record id="seq_mrp_bom" model="ir.sequence">
+        <field name="name">Bill of Materials</field>
+        <field name="code">mrp.bom.sequence</field>
+        <field name="prefix">BOM</field>
+        <field name="padding">5</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Sequence for Job Work Scrap: JWS00001 -->
+    <record id="seq_job_work_scrap" model="ir.sequence">
+        <field name="name">Job Work Scrap</field>
+        <field name="code">job.work.scrap.sequence</field>
+        <field name="prefix">JWS</field>
+        <field name="padding">5</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

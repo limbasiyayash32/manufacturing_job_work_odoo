@@ -1,0 +1,75 @@
+.o_mrp_jw_dashboard {
+    background-color: #f8f9fa;
+    min-height: 100%;
+    padding: 24px;
+}
+
+.o_mrp_jw_dashboard .dashboard-header {
+    margin-bottom: 24px;
+}
+
+.o_mrp_jw_dashboard .dashboard-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.o_mrp_jw_dashboard .dashboard-section-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.o_mrp_jw_dashboard .stat-card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    border-left: 5px solid #0d6efd;
+    height: 100%;
+}
+
+.o_mrp_jw_dashboard .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.o_mrp_jw_dashboard .stat-card.card-primary { border-left-color: #0d6efd; }
+.o_mrp_jw_dashboard .stat-card.card-secondary { border-left-color: #6c757d; }
+.o_mrp_jw_dashboard .stat-card.card-warning { border-left-color: #ffc107; }
+.o_mrp_jw_dashboard .stat-card.card-success { border-left-color: #198754; }
+.o_mrp_jw_dashboard .stat-card.card-danger { border-left-color: #dc3545; }
+.o_mrp_jw_dashboard .stat-card.card-info { border-left-color: #0dcaf0; }
+
+.o_mrp_jw_dashboard .stat-card .stat-icon {
+    font-size: 2rem;
+    opacity: 0.8;
+}
+
+.o_mrp_jw_dashboard .stat-card .stat-label {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6c757d;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.o_mrp_jw_dashboard .stat-card .stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #212529;
+}
+
+.o_mrp_jw_dashboard .table-card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-top: 24px;
+}

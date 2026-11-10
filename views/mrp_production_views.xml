@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend Manufacturing Order Form View -->
+    <record id="view_mrp_production_form_inherit_job_work" model="ir.ui.view">
+        <field name="name">mrp.production.form.inherit.job.work</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <!-- Stock Shortage Alert Banner -->
+            <xpath expr="//div[@name='button_box']" position="before">
+                <field name="has_stock_warning" invisible="1"/>
+                <div class="alert alert-warning mb-3" role="alert" invisible="not has_stock_warning or state in ('done', 'cancel')">
+                    <i class="fa fa-exclamation-triangle me-2"/>
+                    <strong>Warning:</strong> One or more raw material components have insufficient stock in the source location!
+                </div>
+            </xpath>
+
+            <!-- Smart Button for Job Work Orders -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_job_work_orders"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-wrench"
+                        invisible="job_work_count == 0">
+                    <field name="job_work_count" widget="statinfo" string="Job Work"/>
+                </button>
+            </xpath>
+
+            <!-- Expected Completion Date -->
+            <xpath expr="//group[@name='group_extra_info']" position="inside">
+                <field name="expected_completion_date"/>
+            </xpath>
+
+            <!-- Show component stock availability columns on raw materials tree -->
+            <xpath expr="//page[@name='components']//field[@name='move_raw_ids']//list//field[@name='product_uom']" position="after">
+                <field name="stock_available" optional="show"/>
+                <field name="stock_shortage" optional="show" decoration-danger="stock_shortage &gt; 0"/>
+                <field name="remaining_qty" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Extend Manufacturing Order Tree/List View -->
+    <record id="view_mrp_production_tree_inherit_job_work" model="ir.ui.view">
+        <field name="name">mrp.production.list.inherit.job.work</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='date_deadline']" position="after">
+                <field name="expected_completion_date" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

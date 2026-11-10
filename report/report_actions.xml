@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Manufacturing Order PDF Report Action -->
+    <record id="action_report_mrp_production_custom" model="ir.actions.report">
+        <field name="name">Manufacturing Order Slip</field>
+        <field name="model">mrp.production</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">manufacturing_job_work.report_mrp_production_template</field>
+        <field name="report_file">manufacturing_job_work.report_mrp_production_template</field>
+        <field name="print_report_name">'MO-%s' % (object.name)</field>
+        <field name="binding_model_id" ref="mrp.model_mrp_production"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Job Work Order PDF Report Action -->
+    <record id="action_report_job_work_order" model="ir.actions.report">
+        <field name="name">Job Work Order</field>
+        <field name="model">job.work.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">manufacturing_job_work.report_job_work_order_template</field>
+        <field name="report_file">manufacturing_job_work.report_job_work_order_template</field>
+        <field name="print_report_name">'JW-%s' % (object.name)</field>
+        <field name="binding_model_id" ref="manufacturing_job_work.model_job_work_order"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Job Work Outward PDF Report Action -->
+    <record id="action_report_job_work_outward" model="ir.actions.report">
+        <field name="name">Material Outward Delivery Challan</field>
+        <field name="model">job.work.outward</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">manufacturing_job_work.report_job_work_outward_template</field>
+        <field name="report_file">manufacturing_job_work.report_job_work_outward_template</field>
+        <field name="print_report_name">'JWO-%s' % (object.name)</field>
+        <field name="binding_model_id" ref="manufacturing_job_work.model_job_work_outward"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Job Work Inward PDF Report Action -->
+    <record id="action_report_job_work_inward" model="ir.actions.report">
+        <field name="name">Material Inward Receipt Note</field>
+        <field name="model">job.work.inward</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">manufacturing_job_work.report_job_work_inward_template</field>
+        <field name="report_file">manufacturing_job_work.report_job_work_inward_template</field>
+        <field name="print_report_name">'JWI-%s' % (object.name)</field>
+        <field name="binding_model_id" ref="manufacturing_job_work.model_job_work_inward"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

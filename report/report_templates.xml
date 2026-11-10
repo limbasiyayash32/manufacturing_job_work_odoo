@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ======================================================== -->
+    <!-- 1. Manufacturing Order Slip Template                      -->
+    <!-- ======================================================== -->
+    <template id="report_mrp_production_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: Arial, sans-serif; font-size: 13px;">
+                        <div class="row mb-4">
+                            <div class="col-8">
+                                <h2 style="color: #2b4353; font-weight: bold;">MANUFACTURING ORDER</h2>
+                                <h4><span t-field="doc.name"/></h4>
+                            </div>
+                            <div class="col-4 text-end">
+                                <strong>Date:</strong> <span t-field="doc.date_start" t-options='{"widget": "date"}'/><br/>
+                                <strong>State:</strong> <span t-field="doc.state"/><br/>
+                                <strong>Source:</strong> <span t-field="doc.origin"/>
+                            </div>
+                        </div>
+
+                        <div class="card mb-4" style="border: 1px solid #ddd; padding: 10px; background-color: #f9f9f9;">
+                            <div class="row">
+                                <div class="col-6">
+                                    <strong>Product to Produce:</strong> <span t-field="doc.product_id.display_name"/><br/>
+                                    <strong>Quantity to Manufacture:</strong> <span t-field="doc.product_qty"/> <span t-field="doc.product_uom_id.name"/><br/>
+                                    <strong>Bill of Materials:</strong> <span t-field="doc.bom_id.display_name"/>
+                                </div>
+                                <div class="col-6">
+                                    <strong>Responsible:</strong> <span t-field="doc.user_id.name"/><br/>
+                                    <strong>Raw Material Location:</strong> <span t-field="doc.location_src_id.display_name"/><br/>
+                                    <strong>Finished Goods Location:</strong> <span t-field="doc.location_dest_id.display_name"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h5 style="color: #2b4353; border-bottom: 2px solid #2b4353; padding-bottom: 4px;">Raw Materials / Components</h5>
+                        <table class="table table-bordered table-sm mt-2" style="width: 100%;">
+                            <thead style="background-color: #f0f0f0;">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Component</th>
+                                    <th>To Consume</th>
+                                    <th>Consumed</th>
+                                    <th>Remaining</th>
+                                    <th>UoM</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="idx" t-value="1"/>
+                                <tr t-foreach="doc.move_raw_ids" t-as="raw">
+                                    <td><t t-esc="idx"/><t t-set="idx" t-value="idx + 1"/></td>
+                                    <td><span t-field="raw.product_id.display_name"/></td>
+                                    <td class="text-end"><span t-field="raw.product_uom_qty"/></td>
+                                    <td class="text-end"><span t-field="raw.quantity"/></td>
+                                    <td class="text-end"><span t-field="raw.remaining_qty"/></td>
+                                    <td><span t-field="raw.product_uom.name"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <t t-if="doc.workorder_ids">
+                            <h5 class="mt-4" style="color: #2b4353; border-bottom: 2px solid #2b4353; padding-bottom: 4px;">Work Center Operations</h5>
+                            <table class="table table-bordered table-sm mt-2">
+                                <thead style="background-color: #f0f0f0;">
+                                    <tr>
+                                        <th>Operation</th>
+                                        <th>Work Center</th>
+                                        <th>Scheduled Start</th>
+                                        <th>Expected Duration (mins)</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="doc.workorder_ids" t-as="wo">
+                                        <td><span t-field="wo.name"/></td>
+                                        <td><span t-field="wo.workcenter_id.name"/></td>
+                                        <td><span t-field="wo.date_start"/></td>
+                                        <td class="text-end"><span t-field="wo.duration_expected"/></td>
+                                        <td><span t-field="wo.state"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <!-- Signatures -->
+                        <div class="row mt-5 pt-4 text-center">
+                            <div class="col-4">
+                                <hr style="border-top: 1px solid #000;"/>
+                                <strong>Production Supervisor</strong>
+                            </div>
+                            <div class="col-4">
+                                <hr style="border-top: 1px solid #000;"/>
+                                <strong>Quality Inspector</strong>
+                            </div>
+                            <div class="col-4">
+                                <hr style="border-top: 1px solid #000;"/>
+                                <strong>Authorized Signatory</strong>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- ======================================================== -->
+    <!-- 2. Job Work Order Template                                -->
+    <!-- ======================================================== -->
+    <template id="report_job_work_order_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: Arial, sans-serif; font-size: 13px;">
+                        <div class="row mb-4">
+                            <div class="col-7">
+                                <h2 style="color: #1a4f78; font-weight: bold;">JOB WORK ORDER</h2>
+                                <h4><span t-field="doc.name"/></h4>
+                            </div>
+                            <div class="col-5 text-end">
+                                <strong>Date:</strong> <span t-field="doc.job_work_date"/><br/>
+                                <strong>Expected Return:</strong> <span t-field="doc.expected_return_date"/><br/>
+                                <strong>Status:</strong> <span t-field="doc.state"/>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <div class="card p-3" style="border: 1px solid #ddd; background-color: #f9f9f9; min-height: 120px;">
+                                    <strong>Subcontractor / Job Worker:</strong><br/>
+                                    <span t-field="doc.partner_id.name" style="font-size: 15px; font-weight: bold;"/><br/>
+                                    <span t-field="doc.partner_id.contact_address"/>
+                                    <span t-if="doc.partner_id.phone"><br/>Phone: <span t-field="doc.partner_id.phone"/></span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="card p-3" style="border: 1px solid #ddd; background-color: #f9f9f9; min-height: 120px;">
+                                    <strong>Linked MO:</strong> <span t-field="doc.production_id.name"/><br/>
+                                    <strong>Source Document:</strong> <span t-field="doc.source_document"/><br/>
+                                    <strong>Company:</strong> <span t-field="doc.company_id.name"/><br/>
+                                    <strong>Responsible:</strong> <span t-field="doc.user_id.name"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h5 style="color: #1a4f78; border-bottom: 2px solid #1a4f78; padding-bottom: 4px;">Job Work Item Details</h5>
+                        <table class="table table-bordered table-sm mt-2">
+                            <thead style="background-color: #eef3f7;">
+                                <tr>
+                                    <th>Item / Product</th>
+                                    <th class="text-end">Target Quantity</th>
+                                    <th>UoM</th>
+                                    <th class="text-end">Qty Sent</th>
+                                    <th class="text-end">Qty Received</th>
+                                    <th class="text-end">Scrap Qty</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong><span t-field="doc.product_id.display_name"/></strong></td>
+                                    <td class="text-end"><span t-field="doc.quantity"/></td>
+                                    <td><span t-field="doc.uom_id.name"/></td>
+                                    <td class="text-end"><span t-field="doc.total_qty_sent"/></td>
+                                    <td class="text-end"><span t-field="doc.total_qty_received"/></td>
+                                    <td class="text-end"><span t-field="doc.scrap_quantity"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <t t-if="doc.notes">
+                            <div class="mt-4">
+                                <strong>Instructions / Terms:</strong>
+                                <div t-field="doc.notes" class="p-2 border rounded bg-light"/>
+                            </div>
+                        </t>
+
+                        <!-- Signatures -->
+                        <div class="row mt-5 pt-4 text-center">
+                            <div class="col-6">
+                                <hr style="border-top: 1px solid #000;"/>
+                                <strong>Subcontractor Signature &amp; Stamp</strong>
+                            </div>
+                            <div class="col-6">
+                                <hr style="border-top: 1px solid #000;"/>
+                                <strong>Authorized Signatory (Company)</strong>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- ======================================================== -->
+    <!-- 3. Job Work Outward (Delivery Challan) Template           -->
+    <!-- ======================================================== -->
+    <template id="report_job_work_outward_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: Arial, sans-serif; font-size: 13px;">
+                        <div class="row mb-4">
+                            <div class="col-7">
+                                <h2 style="color: #693b11; font-weight: bold;">DELIVERY CHALLAN (OUTWARD)</h2>
+                                <h4><span t-field="doc.name"/></h4>
+                            </div>
+                            <div class="col-5 text-end">
+                                <strong>Date:</strong> <span t-field="doc.delivery_date"/><br/>
+                                <strong>JW Order:</strong> <span t-field="doc.job_work_order_id.name"/><br/>
+                                <strong>Status:</strong> <span t-field="doc.state"/>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <div class="card p-3" style="border: 1px solid #ddd; background-color: #fdfaf6;">
+                                    <strong>Dispatched To (Job Worker):</strong><br/>
+                                    <span t-field="doc.partner_id.name" style="font-size: 14px; font-weight: bold;"/><br/>
+                                    <span t-field="doc.partner_id.contact_address"/>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="card p-3" style="border: 1px solid #ddd; background-color: #fdfaf6;">
+                                    <strong>Source Location:</strong> <span t-field="doc.location_id.display_name"/><br/>
+                                    <strong>Destination Location:</strong> <span t-field="doc.location_dest_id.display_name"/><br/>
+                                    <strong>Company:</strong> <span t-field="doc.company_id.name"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h5 style="color: #693b11; border-bottom: 2px solid #693b11; padding-bottom: 4px;">Dispatched Raw Materials &amp; Components</h5>
+                        <table class="table table-bordered table-sm mt-2">
+                            <thead style="background-color: #fdf2e9;">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Material / Component</th>
+                                    <th class="text-end">Quantity Sent</th>
+                                    <th>UoM</th>
+                                    <th class="text-end">Consumed</th>
+                                    <th class="text-end">Returned</th>
+                                    <th class="text-end">Scrap</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="line_idx" t-value="1"/>
+                                <tr t-foreach="doc.line_ids" t-as="line">
+                                    <td><t t-esc="line_idx"/><t t-set="line_idx" t-value="line_idx + 1"/></td>
+                                    <td><span t-field="line.product_id.display_name"/></td>
+                                    <td class="text-end"><strong><span t-field="line.quantity_sent"/></strong></td>
+                                    <td><span t-field="line.uom_id.name"/></td>
+                                    <td class="text-end"><span t-field="line.quantity_consumed"/></td>
+                                    <td class="text-end"><span t-field="line.quantity_returned"/></td>
+                                    <td class="text-end"><span t-field="line.scrap_quantity"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Signatures -->
+                        <div class="row mt-5 pt-4 text-center">
+                            <div class="col-4">
+                                <hr style="border-top: 1px solid #000;"/>
+                                <strong>Stores In-charge</strong>
+                            </div>
+                            <div class="col-4">
+                                <hr style="border-top: 1px solid #000;"/>
+                                <strong>Carrier / Transporter</strong>
+                            </div>
+                            <div class="col-4">
+                                <hr style="border-top: 1px solid #000;"/>
+                                <strong>Receiver Signature &amp; Date</strong>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- ======================================================== -->
+    <!-- 4. Job Work Inward (Goods Receipt Note) Template          -->
+    <!-- ======================================================== -->
+    <template id="report_job_work_inward_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: Arial, sans-serif; font-size: 13px;">
+                        <div class="row mb-4">
+                            <div class="col-7">
+                                <h2 style="color: #1b5e20; font-weight: bold;">MATERIAL INWARD RECEIPT</h2>
+                                <h4><span t-field="doc.name"/></h4>
+                            </div>
+                            <div class="col-5 text-end">
+                                <strong>Receipt Date:</strong> <span t-field="doc.date"/><br/>
+                                <strong>Job Work Order:</strong> <span t-field="doc.job_work_order_id.name"/><br/>
+                                <strong>Status:</strong> <span t-field="doc.state"/>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <div class="card p-3" style="border: 1px solid #ddd; background-color: #f1f8e9;">
+                                    <strong>Received From:</strong><br/>
+                                    <span t-field="doc.partner_id.name" style="font-size: 14px; font-weight: bold;"/><br/>
+                                    <span t-field="doc.partner_id.contact_address"/>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="card p-3" style="border: 1px solid #ddd; background-color: #f1f8e9;">
+                                    <strong>Job Worker Location:</strong> <span t-field="doc.location_id.display_name"/><br/>
+                                    <strong>Stock Receiving Location:</strong> <span t-field="doc.location_dest_id.display_name"/><br/>
+                                    <strong>Company:</strong> <span t-field="doc.company_id.name"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h5 style="color: #1b5e20; border-bottom: 2px solid #1b5e20; padding-bottom: 4px;">Received Finished / Processed Goods</h5>
+                        <table class="table table-bordered table-sm mt-2">
+                            <thead style="background-color: #e8f5e9;">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Item / Product</th>
+                                    <th class="text-end">Qty Received</th>
+                                    <th class="text-end">Qty Accepted</th>
+                                    <th class="text-end">Qty Rejected</th>
+                                    <th>UoM</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="in_idx" t-value="1"/>
+                                <tr t-foreach="doc.line_ids" t-as="line">
+                                    <td><t t-esc="in_idx"/><t t-set="in_idx" t-value="in_idx + 1"/></td>
+                                    <td><strong><span t-field="line.product_id.display_name"/></strong></td>
+                                    <td class="text-end"><span t-field="line.quantity_received"/></td>
+                                    <td class="text-end" style="color: #1b5e20; font-weight: bold;"><span t-field="line.quantity_accepted"/></td>
+                                    <td class="text-end" style="color: #b71c1c;"><span t-field="line.quantity_rejected"/></td>
+                                    <td><span t-field="line.uom_id.name"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Signatures -->
+                        <div class="row mt-5 pt-4 text-center">
+                            <div class="col-4">
+                                <hr style="border-top: 1px solid #000;"/>
+                                <strong>Stores Receiver</strong>
+                            </div>
+                            <div class="col-4">
+                                <hr style="border-top: 1px solid #000;"/>
+                                <strong>Quality Control / Inspection</strong>
+                            </div>
+                            <div class="col-4">
+                                <hr style="border-top: 1px solid #000;"/>
+                                <strong>Authorized Signatory</strong>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

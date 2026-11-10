@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Category for Job Work -->
+    <record id="module_category_job_work" model="ir.module.category">
+        <field name="name">Job Work</field>
+        <field name="description">Manage Subcontracting and Job Work Operations</field>
+        <field name="sequence">25</field>
+    </record>
+
+    <!-- Job Work User Group -->
+    <record id="group_job_work_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="category_id" ref="manufacturing_job_work.module_category_job_work"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Job Work Manager Group -->
+    <record id="group_job_work_manager" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="category_id" ref="manufacturing_job_work.module_category_job_work"/>
+        <field name="implied_ids" eval="[(4, ref('manufacturing_job_work.group_job_work_user'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <!-- Multi-Company Record Rules -->
+    <record id="job_work_order_company_rule" model="ir.rule">
+        <field name="name">Job Work Order Multi-Company</field>
+        <field name="model_id" ref="model_job_work_order"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="job_work_outward_company_rule" model="ir.rule">
+        <field name="name">Job Work Outward Multi-Company</field>
+        <field name="model_id" ref="model_job_work_outward"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="job_work_inward_company_rule" model="ir.rule">
+        <field name="name">Job Work Inward Multi-Company</field>
+        <field name="model_id" ref="model_job_work_inward"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="job_work_scrap_company_rule" model="ir.rule">
+        <field name="name">Job Work Scrap Multi-Company</field>
+        <field name="model_id" ref="model_job_work_scrap"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
